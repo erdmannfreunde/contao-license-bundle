@@ -7,7 +7,7 @@ Verwaltet Lizenzschlüssel, prüft Major-Version-Bindung und schaltet Pro-Featur
 
 - **Major-Bindung**: Ein Schlüssel gilt für eine Major-Version (z.B. v1.x). Upgrades auf eine neue Major (v2.x) erfordern einen neuen Schlüssel.
 - **Trial**: Trial-Schlüssel sind normale Schlüssel mit `state=trial` und Ablaufdatum. Sie werden manuell vom Maintainer erzeugt.
-- **Graceful degradation**: Ist der Lizenzserver nicht erreichbar, gilt eine Karenzzeit von 7 Tagen.
+- **Graceful degradation**: Ist der Lizenzserver nicht erreichbar, gilt eine Karenzzeit von 7 Tagen ab der letzten gültigen Prüfung. Ohne vorherige gültige Prüfung gibt es keine Karenz. Solange der Server nicht antwortet, wird stündlich neu versucht.
 
 ## Integration in ein Pro-Bundle
 
@@ -59,12 +59,12 @@ Das `LicenseCheckListener` wertet das Attribute auf `kernel.controller`-Events a
 
 ## Backend
 
-Im Contao-Backend erscheint unter _System → Lizenzen_ eine tabellarische Übersicht aller registrierten Produkte mit Spalten **Produkt · Lizenzschlüssel · Status · Gültig bis · Letzte Prüfung**. Pro Produkt wird ein Schlüssel hinterlegt; der Status wird vom Lizenzserver synchronisiert und gecacht (24 h).
+Im Contao-Backend erscheint unter _System → Lizenzen_ eine tabellarische Übersicht aller registrierten Produkte mit Spalten **Produkt · Lizenzschlüssel · Status · Gültig bis · Letzte Prüfung**. Pro Produkt wird ein Schlüssel hinterlegt; geprüft wird pro Domain, das Ergebnis wird 24 h gecacht. Die Übersicht zeigt den Stand vom letzten Speichern des Datensatzes; Prüfungen im Hintergrund ändern sie nicht.
 
 ## CLI
 
 ```
-vendor/bin/contao-console erdmannfreunde:license:check
+vendor/bin/contao-console erdmannfreunde:license:set mail-automation <schlüssel> --domain=example.org
 ```
 
-Prüft alle registrierten Produkte gegen den Server (Cache wird verworfen).
+Hinterlegt den Lizenzschlüssel eines Produkts, prüft ihn einmal gegen den Server und speichert das Ergebnis – wie das Speichern im Backend. Gedacht für das Einrichten per Skript. `--domain` ist Pflicht, weil die Konsole die Domain der Installation nicht kennt. Bei ungültiger Lizenz endet der Befehl mit einem Fehlercode.

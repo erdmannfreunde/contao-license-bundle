@@ -22,7 +22,8 @@
         "doctrine/dbal": "^3.0 || ^4.0"
     },
     "require-dev": {
-        "contao/manager-plugin": "^2.3"
+        "contao/manager-plugin": "^2.3",
+        "phpunit/phpunit": "^10.5 || ^11.0"
     },
     "conflict": {
         "contao/core": "*",
@@ -39,7 +40,19 @@
             "contao/languages/"
         ]
     },
+    "autoload-dev": {
+        "psr-4": {
+            "ErdmannFreunde\\ContaoLicenseBundle\\Tests\\": "tests/"
+        }
+    },
     "extra": {
         "contao-manager-plugin": "ErdmannFreunde\\ContaoLicenseBundle\\ContaoManager\\Plugin"
+    },
+    "config": {
+        "allow-plugins": {
+            "contao-components/installer": true,
+            "contao/manager-plugin": true,
+            "php-http/discovery": true
+        }
     }
 }

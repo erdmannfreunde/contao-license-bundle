@@ -20,7 +20,7 @@ services:
       $cache: '@cache.app'
     public: true
 
-  ErdmannFreunde\ContaoLicenseBundle\Command\LicenseCheckCommand:
+  ErdmannFreunde\ContaoLicenseBundle\Command\LicenseSetCommand:
     tags: ['console.command']
 
   erdmannfreunde.license.dca.tl_license_options:

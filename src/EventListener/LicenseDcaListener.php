@@ -26,8 +26,7 @@ final class LicenseDcaListener
             return;
         }
 
-        $this->manager->clearCache($product);
-        $status = $this->manager->getStatus($product);
+        $status = $this->manager->refresh($product);
 
         $label = $GLOBALS['TL_LANG']['tl_license']['states'][$status->state] ?? $status->state;
         $template = $GLOBALS['TL_LANG']['tl_license']['statusMessage'] ?? 'Lizenzstatus: %s';
